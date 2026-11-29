@@ -1,0 +1,206 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:security_code",
+ "creation": "2026-11-29 12:00:00.000000",
+ "description": "A stock, bond, fund or deposit that a company can hold.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "security_code",
+  "security_name",
+  "security_type",
+  "issuer",
+  "column_break_ident",
+  "isin",
+  "currency",
+  "disabled",
+  "terms_section",
+  "face_value",
+  "coupon_rate",
+  "column_break_terms",
+  "issue_date",
+  "maturity_date",
+  "tax_section",
+  "override_tax_rates",
+  "final_tax_rate",
+  "column_break_tax",
+  "stock_transaction_tax_rate",
+  "capital_gains_tax_rate"
+ ],
+ "fields": [
+  {
+   "description": "Ticker, bond series or deposit reference, e.g. BDO or RTB-05-15.",
+   "fieldname": "security_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Security Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "security_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Security Name",
+   "reqd": 1
+  },
+  {
+   "default": "Listed Stock",
+   "fieldname": "security_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Security Type",
+   "options": "Listed Stock\nUnlisted Stock\nBond\nMutual Fund / UITF\nTime Deposit\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "issuer",
+   "fieldtype": "Data",
+   "label": "Issuer"
+  },
+  {
+   "fieldname": "column_break_ident",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "isin",
+   "fieldtype": "Data",
+   "label": "ISIN"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "depends_on": "eval:['Bond','Time Deposit'].includes(doc.security_type)",
+   "fieldname": "terms_section",
+   "fieldtype": "Section Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "face_value",
+   "fieldtype": "Currency",
+   "label": "Face Value",
+   "options": "currency"
+  },
+  {
+   "fieldname": "coupon_rate",
+   "fieldtype": "Percent",
+   "label": "Coupon / Interest Rate"
+  },
+  {
+   "fieldname": "column_break_terms",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date"
+  },
+  {
+   "fieldname": "maturity_date",
+   "fieldtype": "Date",
+   "label": "Maturity Date"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "tax_section",
+   "fieldtype": "Section Break",
+   "label": "Tax"
+  },
+  {
+   "default": "0",
+   "description": "Leave unticked to use the rates in each company's Investment Settings.",
+   "fieldname": "override_tax_rates",
+   "fieldtype": "Check",
+   "label": "Use Own Tax Rates"
+  },
+  {
+   "depends_on": "override_tax_rates",
+   "description": "Final tax withheld at source on this security's dividends or interest.",
+   "fieldname": "final_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Final Tax Rate on Income"
+  },
+  {
+   "fieldname": "column_break_tax",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.override_tax_rates && doc.security_type=='Listed Stock'",
+   "fieldname": "stock_transaction_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Stock Transaction Tax Rate"
+  },
+  {
+   "depends_on": "eval:doc.override_tax_rates && doc.security_type=='Unlisted Stock'",
+   "fieldname": "capital_gains_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Capital Gains Tax Rate"
+  }
+ ],
+ "icon": "landmark",
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Investment Security",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Auditor",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "security_name,security_type",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "security_name",
+ "track_changes": 1
+}

@@ -182,6 +182,15 @@
 		"create_chart_of_accounts_based_on": "Standard Template"
 	},
 	{
+		"abbr": "_TCPH",
+		"company_name": "_Test Company PH",
+		"country": "Philippines",
+		"default_currency": "PHP",
+		"doctype": "Company",
+		"create_chart_of_accounts_based_on": "Standard Template",
+		"chart_of_accounts": "Philippines"
+	},
+	{
 		"abbr": "_TOIC",
 		"company_name": "_Test Opening Invoice Company",
 		"country": "Pakistan",

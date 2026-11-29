@@ -426,6 +426,7 @@ period_closing_doctypes = [
 	"Purchase Receipt",
 	"Stock Reconciliation",
 	"Subcontracting Receipt",
+	"Investment Transaction",
 ]
 
 sqlite_search = ["erpnext.stock.doctype.item.item_search.ItemSearch"]
@@ -467,6 +468,9 @@ doc_events = {
 		"on_update": "erpnext.crm.utils.disable_opportunity_creation_on_contact_us_disabled",
 	},
 	"Sales Invoice": {
+		"validate": [
+			"erpnext.regional.philippines.utils.set_bir_item_fields",
+		],
 		"on_submit": [
 			"erpnext.regional.italy.utils.sales_invoice_on_submit",
 		],
@@ -479,6 +483,7 @@ doc_events = {
 		"validate": [
 			"erpnext.regional.united_arab_emirates.utils.update_grand_total_for_rcm",
 			"erpnext.regional.united_arab_emirates.utils.validate_returns",
+			"erpnext.regional.philippines.utils.set_bir_item_fields",
 		],
 	},
 	"Payment Entry": {

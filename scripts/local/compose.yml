@@ -1,0 +1,30 @@
+# Throwaway Frappe bench for running ERPNext tests. Used by scripts/local_test.sh.
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --skip-character-set-client-handshake
+    volumes:
+      - db:/var/lib/mysql
+  redis:
+    image: redis:7-alpine
+  bench:
+    image: frappe/bench:latest
+    command: sleep infinity
+    depends_on: [db, redis]
+    ports:
+      - "${ERPNEXT_PORT:-8000}:8000"
+    volumes:
+      # bench lives at /home/frappe/data/frappe-bench so `bench init` can create it in place
+      - bench:/home/frappe/data
+
+volumes:
+  db:
+  bench:
+
+networks:
+  default:
+    driver_opts:
+      # Docker over WireGuard/VPN links needs a smaller MTU or downloads stall.
+      com.docker.network.driver.mtu: "${DOCKER_MTU:-1420}"

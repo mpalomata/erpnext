@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "autoname": "format:JI-{#####}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "description": "Bring journal entries in from an Excel sheet, checked line by line before anything is posted.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "import_file",
+  "column_break_head",
+  "status",
+  "submit_entries",
+  "summary_section",
+  "entry_count",
+  "line_count",
+  "column_break_summary",
+  "problem_count",
+  "total_debit",
+  "rows_section",
+  "rows"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "description": "Use the template: Entry Ref, Posting Date, Account, Debit, Credit, Party Type, Party, Cost Center, Remarks.",
+   "fieldname": "import_file",
+   "fieldtype": "Attach",
+   "label": "Excel or CSV File",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Not Checked",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Not Checked\nHas Problems\nReady\nImported",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Leave unticked to create draft Journal Entries for review.",
+   "fieldname": "submit_entries",
+   "fieldtype": "Check",
+   "label": "Submit Entries After Import"
+  },
+  {
+   "fieldname": "summary_section",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "entry_count",
+   "fieldtype": "Int",
+   "label": "Entries",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "line_count",
+   "fieldtype": "Int",
+   "label": "Lines",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_summary",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "problem_count",
+   "fieldtype": "Int",
+   "label": "Lines with Problems",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_debit",
+   "fieldtype": "Currency",
+   "label": "Total Debit",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rows_section",
+   "fieldtype": "Section Break",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "no_copy": 1,
+   "options": "Journal Import Row",
+   "read_only": 1
+  }
+ ],
+ "icon": "file-spreadsheet",
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Journal Import",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Auditor",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

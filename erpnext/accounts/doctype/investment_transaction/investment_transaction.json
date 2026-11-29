@@ -1,0 +1,353 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-29 12:00:00.000000",
+ "description": "A purchase, sale, dividend or interest receipt on an investment, posted to the ledger.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "posting_date",
+  "column_break_head",
+  "transaction_type",
+  "security",
+  "security_type",
+  "trade_section",
+  "quantity",
+  "price",
+  "gross_amount",
+  "column_break_trade",
+  "fees",
+  "stock_transaction_tax",
+  "capital_gains_tax",
+  "income_section",
+  "income_amount",
+  "column_break_income",
+  "final_tax_rate",
+  "final_tax_amount",
+  "result_section",
+  "net_cash_amount",
+  "cost_of_units_sold",
+  "realized_gain",
+  "column_break_result",
+  "quantity_after",
+  "average_cost_after",
+  "accounting_section",
+  "cash_account",
+  "column_break_accounting",
+  "cost_center",
+  "more_info_section",
+  "broker",
+  "reference_no",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "ACC-INVT-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ACC-INVT-.YYYY.-",
+   "print_hide": 1,
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Buy",
+   "fieldname": "transaction_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Transaction Type",
+   "options": "Buy\nSell\nDividend\nInterest",
+   "reqd": 1
+  },
+  {
+   "fieldname": "security",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Security",
+   "options": "Investment Security",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "security.security_type",
+   "fieldname": "security_type",
+   "fieldtype": "Data",
+   "label": "Security Type",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:['Buy','Sell'].includes(doc.transaction_type)",
+   "fieldname": "trade_section",
+   "fieldtype": "Section Break",
+   "label": "Trade"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "mandatory_depends_on": "eval:['Buy','Sell'].includes(doc.transaction_type)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price per Unit",
+   "mandatory_depends_on": "eval:['Buy','Sell'].includes(doc.transaction_type)",
+   "non_negative": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "gross_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Gross Amount",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_trade",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fees",
+   "fieldtype": "Currency",
+   "label": "Broker Fees and Commissions",
+   "non_negative": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "depends_on": "eval:doc.transaction_type=='Sell'",
+   "fieldname": "stock_transaction_tax",
+   "fieldtype": "Currency",
+   "label": "Stock Transaction Tax",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.transaction_type=='Sell'",
+   "fieldname": "capital_gains_tax",
+   "fieldtype": "Currency",
+   "label": "Capital Gains Tax",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:['Dividend','Interest'].includes(doc.transaction_type)",
+   "fieldname": "income_section",
+   "fieldtype": "Section Break",
+   "label": "Income"
+  },
+  {
+   "description": "Before the final tax withheld by the payer.",
+   "fieldname": "income_amount",
+   "fieldtype": "Currency",
+   "label": "Gross Income",
+   "mandatory_depends_on": "eval:['Dividend','Interest'].includes(doc.transaction_type)",
+   "non_negative": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "column_break_income",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "final_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Final Tax Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "final_tax_amount",
+   "fieldtype": "Currency",
+   "label": "Final Tax Withheld",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "description": "Paid out for a purchase; received for a sale, dividend or interest.",
+   "fieldname": "net_cash_amount",
+   "fieldtype": "Currency",
+   "label": "Net Cash Amount",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.transaction_type=='Sell'",
+   "fieldname": "cost_of_units_sold",
+   "fieldtype": "Currency",
+   "label": "Cost of Units Sold",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.transaction_type=='Sell'",
+   "description": "Selling price less average cost. Fees and stock transaction tax are expensed separately.",
+   "fieldname": "realized_gain",
+   "fieldtype": "Currency",
+   "label": "Gain or Loss on Sale",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_result",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:['Buy','Sell'].includes(doc.transaction_type)",
+   "fieldname": "quantity_after",
+   "fieldtype": "Float",
+   "label": "Units Held After",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:['Buy','Sell'].includes(doc.transaction_type)",
+   "fieldname": "average_cost_after",
+   "fieldtype": "Currency",
+   "label": "Average Cost per Unit After",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "cash_account",
+   "fieldtype": "Link",
+   "label": "Cash / Bank Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_accounting",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "more_info_section",
+   "fieldtype": "Section Break",
+   "label": "More Information"
+  },
+  {
+   "fieldname": "broker",
+   "fieldtype": "Data",
+   "label": "Broker or Bank"
+  },
+  {
+   "description": "Confirmation slip, voucher or advice number.",
+   "fieldname": "reference_no",
+   "fieldtype": "Data",
+   "label": "Reference No"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Investment Transaction",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "icon": "landmark",
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Investment Transaction",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Auditor",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "security",
+ "track_changes": 1
+}

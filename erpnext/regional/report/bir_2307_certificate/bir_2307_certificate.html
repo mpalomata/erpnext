@@ -1,0 +1,81 @@
+{%
+	const h = data.length ? data[0] : {};
+	const money = (v) => format_currency(v || 0, h.currency);
+	let total_base = 0, total_tax = 0, m1 = 0, m2 = 0, m3 = 0;
+	data.forEach((r) => {
+		total_base += r.taxable_amount || 0;
+		total_tax += r.withholding_amount || 0;
+		m1 += r.month_1 || 0; m2 += r.month_2 || 0; m3 += r.month_3 || 0;
+	});
+	const cols = report.get_columns_for_print();
+%}
+<style>
+	.cert { font-family: Arial, sans-serif; font-size: 9pt; }
+	.cert h2 { text-align: center; font-size: 12pt; margin: 0 0 2px; }
+	.cert .sub { text-align: center; margin-bottom: 10px; }
+	.cert table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+	.cert td, .cert th { border: 1px solid #444; padding: 4px 6px; vertical-align: top; }
+	.cert th { background: #eee; font-weight: 600; text-align: center; }
+	.cert .num { text-align: right; white-space: nowrap; }
+	.cert .label { width: 22%; font-weight: 600; }
+	.cert .sign td { height: 48px; vertical-align: bottom; text-align: center; }
+</style>
+<div class="cert">
+	<h2>{%= __("Certificate of Creditable Tax Withheld at Source") %}</h2>
+	<div class="sub">{%= __("BIR Form 2307 figures, for the period {0} to {1}", [h.period_from || filters.year, h.period_to || ""]) %}</div>
+
+	<table>
+		<tr><th colspan="2">{%= __("Part I-A. Payee Information") %}</th></tr>
+		<tr><td class="label">{%= __("TIN") %}</td><td>{%= h.payee_tin || "" %}</td></tr>
+		<tr><td class="label">{%= __("Payee's Name") %}</td><td>{%= h.payee_name || filters.supplier %}</td></tr>
+		<tr><td class="label">{%= __("Registered Address") %}</td><td>{%= h.payee_address || "" %}</td></tr>
+		<tr><th colspan="2">{%= __("Part I-B. Payor Information") %}</th></tr>
+		<tr><td class="label">{%= __("TIN") %}</td><td>{%= h.payor_tin || "" %}</td></tr>
+		<tr><td class="label">{%= __("Payor's Name") %}</td><td>{%= h.payor_name || filters.company %}</td></tr>
+		<tr><td class="label">{%= __("Registered Address") %}</td><td>{%= h.payor_address || "" %}</td></tr>
+	</table>
+
+	<table>
+		<tr><th colspan="7">{%= __("Part II. Details of Monthly Income Payments and Taxes Withheld") %}</th></tr>
+		<tr>
+			<th>{%= __("Income Payments Subject to Expanded Withholding Tax") %}</th>
+			<th>{%= __("ATC") %}</th>
+			<th>{%= cols[2].label %}</th>
+			<th>{%= cols[3].label %}</th>
+			<th>{%= cols[4].label %}</th>
+			<th>{%= __("Total") %}</th>
+			<th>{%= __("Tax Withheld for the Quarter") %}</th>
+		</tr>
+		{% for (const r of data) { %}
+		<tr>
+			<td>{%= r.category %}</td>
+			<td>{%= r.atc %}</td>
+			<td class="num">{%= money(r.month_1) %}</td>
+			<td class="num">{%= money(r.month_2) %}</td>
+			<td class="num">{%= money(r.month_3) %}</td>
+			<td class="num">{%= money(r.taxable_amount) %}</td>
+			<td class="num">{%= money(r.withholding_amount) %}</td>
+		</tr>
+		{% } %}
+		{% if (!data.length) { %}
+		<tr><td colspan="7">{%= __("No tax was withheld from this supplier in the period.") %}</td></tr>
+		{% } %}
+		<tr>
+			<th style="text-align:left">{%= __("Total") %}</th>
+			<td></td>
+			<td class="num"><b>{%= money(m1) %}</b></td>
+			<td class="num"><b>{%= money(m2) %}</b></td>
+			<td class="num"><b>{%= money(m3) %}</b></td>
+			<td class="num"><b>{%= money(total_base) %}</b></td>
+			<td class="num"><b>{%= money(total_tax) %}</b></td>
+		</tr>
+	</table>
+
+	<table class="sign">
+		<tr>
+			<td>{%= __("Signature over printed name of payor / authorised representative") %}</td>
+			<td>{%= __("Signature over printed name of payee / authorised representative") %}</td>
+		</tr>
+	</table>
+	<p class="text-muted">{%= __("Printed {0}", [frappe.datetime.str_to_user(frappe.datetime.get_datetime_as_string())]) %}</p>
+</div>

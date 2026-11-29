@@ -1,0 +1,145 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-11-29 12:00:00.000000",
+ "description": "The accounts the BIR VAT and withholding reports read for a company.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "vat_registered",
+  "column_break_head",
+  "tin",
+  "vat_section",
+  "output_vat_accounts",
+  "column_break_vat",
+  "input_vat_accounts",
+  "wht_section",
+  "ewt_payable_account",
+  "column_break_wht",
+  "cwt_receivable_account"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "vat_registered",
+   "fieldtype": "Check",
+   "label": "VAT Registered"
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "company.tax_id",
+   "fieldname": "tin",
+   "fieldtype": "Data",
+   "label": "TIN",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_section",
+   "fieldtype": "Section Break",
+   "label": "VAT Accounts"
+  },
+  {
+   "fieldname": "output_vat_accounts",
+   "fieldtype": "Table",
+   "label": "Output VAT Accounts",
+   "options": "Philippines VAT Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_vat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "input_vat_accounts",
+   "fieldtype": "Table",
+   "label": "Input VAT Accounts",
+   "options": "Philippines VAT Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "wht_section",
+   "fieldtype": "Section Break",
+   "label": "Withholding Tax Accounts"
+  },
+  {
+   "description": "Tax you withhold from suppliers (BIR 0619-E, 1601-EQ, 2307).",
+   "fieldname": "ewt_payable_account",
+   "fieldtype": "Link",
+   "label": "Expanded Withholding Tax Payable",
+   "options": "Account",
+   "reqd": 0
+  },
+  {
+   "fieldname": "column_break_wht",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Tax your customers withheld from you (2307s received, SAWT).",
+   "fieldname": "cwt_receivable_account",
+   "fieldtype": "Link",
+   "label": "Creditable Withholding Tax Receivable",
+   "options": "Account",
+   "reqd": 0
+  }
+ ],
+ "icon": "percent",
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Regional",
+ "name": "Philippines Tax Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Auditor",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

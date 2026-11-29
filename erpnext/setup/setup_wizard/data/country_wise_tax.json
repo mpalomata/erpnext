@@ -4575,9 +4575,60 @@
 	},
 
 	"Philippines": {
-		"Philippines Tax": {
-			"account_name": "VAT",
-			"tax_rate": 12.00
+		"chart_of_accounts": {
+			"Philippines": {
+				"sales_tax_templates": [
+					{
+						"title": "Philippines Output VAT 12%",
+						"is_default": 1,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "VAT Output Tax 12%",
+									"account_number": "2201",
+									"root_type": "Liability",
+									"tax_rate": 12.00
+								},
+								"description": "VAT 12%",
+								"rate": 12.00
+							}
+						]
+					}
+				],
+				"purchase_tax_templates": [
+					{
+						"title": "Philippines Input VAT 12%",
+						"is_default": 1,
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "VAT Input Tax - Goods",
+									"account_number": "1611",
+									"root_type": "Asset",
+									"tax_rate": 12.00
+								},
+								"description": "Input VAT 12%",
+								"rate": 12.00
+							}
+						]
+					}
+				]
+			},
+			"*": {
+				"*": [
+					{
+						"title": "Philippines Tax",
+						"taxes": [
+							{
+								"account_head": {
+									"account_name": "VAT",
+									"tax_rate": 12.00
+								}
+							}
+						]
+					}
+				]
+			}
 		}
 	},
 

@@ -1,0 +1,231 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-11-29 12:00:00.000000",
+ "description": "The accounts and default tax rates a company uses for its investments.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "cost_center",
+  "capitalize_purchase_fees",
+  "accounts_section",
+  "investment_account",
+  "cash_account",
+  "fees_account",
+  "column_break_acc",
+  "dividend_income_account",
+  "interest_income_account",
+  "realized_gain_account",
+  "tax_accounts_section",
+  "final_tax_account",
+  "stock_transaction_tax_account",
+  "column_break_taxacc",
+  "capital_gains_tax_account",
+  "capital_gains_tax_payable_account",
+  "rates_section",
+  "interest_final_tax_rate",
+  "dividend_final_tax_rate",
+  "column_break_rates",
+  "stock_transaction_tax_rate",
+  "capital_gains_tax_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "default": "1",
+   "description": "Broker fees on a purchase become part of the investment's cost. Untick to expense them.",
+   "fieldname": "capitalize_purchase_fees",
+   "fieldtype": "Check",
+   "label": "Add Purchase Fees to Cost"
+  },
+  {
+   "fieldname": "accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Accounts"
+  },
+  {
+   "description": "Asset account that holds the cost of all investments.",
+   "fieldname": "investment_account",
+   "fieldtype": "Link",
+   "label": "Investments Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cash_account",
+   "fieldtype": "Link",
+   "label": "Default Cash / Bank Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fees_account",
+   "fieldtype": "Link",
+   "label": "Fees and Commissions Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_acc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dividend_income_account",
+   "fieldtype": "Link",
+   "label": "Dividend Income Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "interest_income_account",
+   "fieldtype": "Link",
+   "label": "Interest Income Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "description": "Income account; a loss posts as a debit to the same account.",
+   "fieldname": "realized_gain_account",
+   "fieldtype": "Link",
+   "label": "Gain or Loss on Sale Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tax_accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Tax Accounts"
+  },
+  {
+   "description": "Expense for the final tax withheld at source on dividends and interest.",
+   "fieldname": "final_tax_account",
+   "fieldtype": "Link",
+   "label": "Final Tax Expense Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stock_transaction_tax_account",
+   "fieldtype": "Link",
+   "label": "Stock Transaction Tax Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_taxacc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "capital_gains_tax_account",
+   "fieldtype": "Link",
+   "label": "Capital Gains Tax Expense Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "description": "Liability until the capital gains tax return (BIR 1707) is paid.",
+   "fieldname": "capital_gains_tax_payable_account",
+   "fieldtype": "Link",
+   "label": "Capital Gains Tax Payable Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "description": "Defaults for every security without its own rates. Your accountant should confirm them.",
+   "fieldname": "rates_section",
+   "fieldtype": "Section Break",
+   "label": "Default Tax Rates"
+  },
+  {
+   "default": "20",
+   "fieldname": "interest_final_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Final Tax on Interest"
+  },
+  {
+   "default": "0",
+   "description": "0 for dividends from domestic corporations received by a domestic corporation.",
+   "fieldname": "dividend_final_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Final Tax on Dividends"
+  },
+  {
+   "fieldname": "column_break_rates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0.6",
+   "fieldname": "stock_transaction_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Stock Transaction Tax (listed shares)"
+  },
+  {
+   "default": "15",
+   "fieldname": "capital_gains_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Capital Gains Tax (unlisted shares)"
+  }
+ ],
+ "icon": "settings",
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Investment Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Auditor",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

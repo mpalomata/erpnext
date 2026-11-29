@@ -1030,6 +1030,13 @@ class Company(NestedSet):
 
 		frappe.db.delete("Department", {"company": self.name})
 		frappe.db.delete("Tax Withholding Account", {"company": self.name})
+
+		# Per-company settings made by regional setup; they hold no transactions.
+		frappe.db.delete("Investment Settings", {"company": self.name})
+		frappe.db.delete(
+			"Philippines VAT Account", {"parent": self.name, "parenttype": "Philippines Tax Settings"}
+		)
+		frappe.db.delete("Philippines Tax Settings", {"company": self.name})
 		frappe.db.delete("Transaction Deletion Record", {"company": self.name})
 
 		# Delete template details and item links with their parent templates.

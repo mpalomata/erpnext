@@ -84,7 +84,7 @@ class AccountingPeriod(Document):
 		# get period closing doctypes from all the apps
 		doctypes = frappe.get_hooks("period_closing_doctypes")
 
-		closed_doctypes = [{"document_type": doctype, "closed": 1} for doctype in doctypes]
+		closed_doctypes = [frappe._dict(document_type=doctype, closed=1) for doctype in doctypes]
 		for closed_doctype in closed_doctypes:
 			docs_for_closing.append(closed_doctype)
 
