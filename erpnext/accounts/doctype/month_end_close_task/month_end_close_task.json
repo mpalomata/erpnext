@@ -1,27 +1,49 @@
 {
  "actions": [],
  "creation": "2026-11-29 12:00:00.000000",
- "description": "One step of a month-end close.",
+ "description": "One control point of the month-end close.",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "step",
+  "owner_role",
   "task",
   "check_name",
   "status",
   "result",
   "column_break_task",
+  "phase",
+  "activities",
   "done_by",
   "done_on",
   "notes"
  ],
  "fields": [
   {
-   "columns": 4,
+   "columns": 1,
+   "fieldname": "step",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Step",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "default": "Bookkeeper",
+   "fieldname": "owner_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Owner",
+   "options": "Bookkeeper\nReviewer",
+   "read_only": 1
+  },
+  {
+   "columns": 3,
    "fieldname": "task",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Task",
+   "label": "Control Point",
    "reqd": 1
   },
   {
@@ -32,7 +54,7 @@
    "read_only": 1
   },
   {
-   "columns": 2,
+   "columns": 1,
    "default": "Open",
    "fieldname": "status",
    "fieldtype": "Select",
@@ -51,6 +73,18 @@
   {
    "fieldname": "column_break_task",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phase",
+   "fieldtype": "Data",
+   "label": "Phase",
+   "read_only": 1
+  },
+  {
+   "fieldname": "activities",
+   "fieldtype": "Small Text",
+   "label": "Key Activities",
+   "read_only": 1
   },
   {
    "columns": 1,

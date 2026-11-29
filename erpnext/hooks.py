@@ -407,6 +407,11 @@ has_website_permission = {
 }
 
 
+# Re-hide the features an investment company does not use (migrate re-syncs desktop icons).
+after_migrate = [
+	"erpnext.accounts.doctype.investment_company_settings.investment_company_settings.apply_after_migrate",
+]
+
 period_closing_doctypes = [
 	"Sales Invoice",
 	"Purchase Invoice",
@@ -448,7 +453,10 @@ doc_events = {
 	"User": {
 		"after_insert": "frappe.contacts.doctype.contact.contact.update_contact",
 		"validate": "erpnext.setup.doctype.employee.employee.validate_employee_role",
-		"on_update": "erpnext.portal.utils.set_default_role",
+		"on_update": [
+			"erpnext.portal.utils.set_default_role",
+			"erpnext.accounts.doctype.investment_company_settings.investment_company_settings.on_user_update",
+		],
 	},
 	"Communication": {
 		"on_update": [

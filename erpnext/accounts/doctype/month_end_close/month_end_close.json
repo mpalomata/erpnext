@@ -2,7 +2,7 @@
  "actions": [],
  "autoname": "naming_series:",
  "creation": "2026-11-29 12:00:00.000000",
- "description": "The month-end checklist, its review, and the sign-off that locks the month.",
+ "description": "The month-end bookkeeping close: checklist, supervisory review, corrections, closing entries and sign-off.",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -10,19 +10,34 @@
   "naming_series",
   "company",
   "period_name",
+  "status",
   "column_break_head",
   "from_date",
   "to_date",
-  "lock_books",
-  "tasks_section",
-  "tasks",
-  "signoff_section",
+  "close_due_date",
+  "people_section",
   "prepared_by",
   "prepared_on",
-  "column_break_signoff",
+  "column_break_people",
+  "reviewer",
+  "tasks_section",
+  "tasks",
+  "unadjusted_tb_debit",
+  "column_break_tb",
+  "adjusted_tb_debit",
+  "review_section",
+  "review_outcome",
   "reviewed_by",
   "reviewed_on",
+  "column_break_review",
   "review_notes",
+  "discrepancies",
+  "closing_section",
+  "post_closing_entries",
+  "closing_account",
+  "column_break_closing",
+  "period_closing_voucher",
+  "lock_books",
   "accounting_period",
   "amended_from"
  ],
@@ -55,6 +70,17 @@
    "read_only": 1
   },
   {
+   "default": "In Progress",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "In Progress\nReady for Review\nCorrections\nClosing\nReady to Sign Off\nClosed\nCancelled",
+   "read_only": 1
+  },
+  {
    "fieldname": "column_break_head",
    "fieldtype": "Column Break"
   },
@@ -72,11 +98,40 @@
    "read_only": 1
   },
   {
-   "default": "1",
-   "description": "Creates an Accounting Period that blocks new or changed entries dated in this month.",
-   "fieldname": "lock_books",
-   "fieldtype": "Check",
-   "label": "Lock the Month When Signed Off"
+   "description": "Step 1: the closing schedule. The date the close must be signed off by.",
+   "fieldname": "close_due_date",
+   "fieldtype": "Date",
+   "label": "Closing Deadline",
+   "reqd": 1
+  },
+  {
+   "fieldname": "people_section",
+   "fieldtype": "Section Break",
+   "label": "Owners"
+  },
+  {
+   "fieldname": "prepared_by",
+   "fieldtype": "Link",
+   "label": "Bookkeeper",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prepared_on",
+   "fieldtype": "Datetime",
+   "label": "Started On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_people",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Accounts Manager who does the supervisory review (step 8) and approves corrections.",
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer (Supervisor)",
+   "options": "User"
   },
   {
    "fieldname": "tasks_section",
@@ -86,30 +141,41 @@
   {
    "fieldname": "tasks",
    "fieldtype": "Table",
-   "label": "Tasks",
+   "label": "Control Points",
    "options": "Month End Close Task"
   },
   {
-   "fieldname": "signoff_section",
-   "fieldtype": "Section Break",
-   "label": "Review and Sign-off"
-  },
-  {
-   "fieldname": "prepared_by",
-   "fieldtype": "Link",
-   "label": "Prepared By",
-   "options": "User",
+   "fieldname": "unadjusted_tb_debit",
+   "fieldtype": "Currency",
+   "label": "Unadjusted Trial Balance (Debits)",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
    "read_only": 1
   },
   {
-   "fieldname": "prepared_on",
-   "fieldtype": "Datetime",
-   "label": "Prepared On",
-   "read_only": 1
-  },
-  {
-   "fieldname": "column_break_signoff",
+   "fieldname": "column_break_tb",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "adjusted_tb_debit",
+   "fieldtype": "Currency",
+   "label": "Adjusted Trial Balance (Debits)",
+   "no_copy": 1,
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_section",
+   "fieldtype": "Section Break",
+   "label": "Supervisory Review"
+  },
+  {
+   "fieldname": "review_outcome",
+   "fieldtype": "Select",
+   "label": "Review Outcome",
+   "no_copy": 1,
+   "options": "\nNo Errors Found\nErrors Found",
+   "read_only": 1
   },
   {
    "fieldname": "reviewed_by",
@@ -127,10 +193,61 @@
    "read_only": 1
   },
   {
+   "fieldname": "column_break_review",
+   "fieldtype": "Column Break"
+  },
+  {
    "allow_on_submit": 1,
    "fieldname": "review_notes",
    "fieldtype": "Small Text",
    "label": "Review Notes"
+  },
+  {
+   "depends_on": "eval:doc.review_outcome=='Errors Found'",
+   "fieldname": "discrepancies",
+   "fieldtype": "Table",
+   "label": "Discrepancy Log",
+   "options": "Month End Close Discrepancy"
+  },
+  {
+   "fieldname": "closing_section",
+   "fieldtype": "Section Break",
+   "label": "Closing Entries"
+  },
+  {
+   "default": "1",
+   "description": "Step 11: move the month's revenue and expense to retained earnings with a Period Closing Voucher.",
+   "fieldname": "post_closing_entries",
+   "fieldtype": "Check",
+   "label": "Post Closing Entries"
+  },
+  {
+   "depends_on": "post_closing_entries",
+   "description": "Equity account the closing entries post to.",
+   "fieldname": "closing_account",
+   "fieldtype": "Link",
+   "label": "Retained Earnings Account",
+   "options": "Account",
+   "reqd": 0
+  },
+  {
+   "fieldname": "column_break_closing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "period_closing_voucher",
+   "fieldtype": "Link",
+   "label": "Period Closing Voucher",
+   "no_copy": 1,
+   "options": "Period Closing Voucher",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "description": "Step 12: creates an Accounting Period that blocks new or changed entries dated in this month.",
+   "fieldname": "lock_books",
+   "fieldtype": "Check",
+   "label": "Lock the Month When Signed Off"
   },
   {
    "fieldname": "accounting_period",

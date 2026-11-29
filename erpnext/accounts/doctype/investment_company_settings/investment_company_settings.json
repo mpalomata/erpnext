@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "creation": "2026-11-29 12:00:00.000000",
+ "description": "Which ERPNext modules and analytics to hide because an investment company does not use them.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "hide_unused_features",
+  "hidden_modules",
+  "analytics_section",
+  "disable_unused_analytics",
+  "other_disabled_reports",
+  "kept_reports",
+  "disabled_by_settings"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Hides the listed modules from the desk for every user except Administrator. Nothing is deleted and permissions are unchanged: untick to show them again.",
+   "fieldname": "hide_unused_features",
+   "fieldtype": "Check",
+   "label": "Hide Features an Investment Company Does Not Use"
+  },
+  {
+   "depends_on": "hide_unused_features",
+   "fieldname": "hidden_modules",
+   "fieldtype": "Table",
+   "label": "Hidden Modules",
+   "options": "Investment Company Hidden Module"
+  },
+  {
+   "fieldname": "analytics_section",
+   "fieldtype": "Section Break",
+   "label": "Analytics"
+  },
+  {
+   "default": "1",
+   "description": "Disables every report of the hidden modules (stock, manufacturing, selling, buying, CRM, projects, ...) and the trading and other-country reports listed below, for everyone. A disabled report cannot be opened. Untick to enable them again.",
+   "fieldname": "disable_unused_analytics",
+   "fieldtype": "Check",
+   "label": "Disable Analytics an Investment Company Does Not Use"
+  },
+  {
+   "depends_on": "disable_unused_analytics",
+   "description": "Reports in modules that stay visible (Accounts, Regional) but are not about investments.",
+   "fieldname": "other_disabled_reports",
+   "fieldtype": "Table",
+   "label": "Also Disable These Reports",
+   "options": "Investment Company Report"
+  },
+  {
+   "depends_on": "disable_unused_analytics",
+   "description": "Exceptions: reports of a hidden module that should still work.",
+   "fieldname": "kept_reports",
+   "fieldtype": "Table",
+   "label": "Keep These Reports",
+   "options": "Investment Company Report"
+  },
+  {
+   "fieldname": "disabled_by_settings",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Reports Disabled by These Settings",
+   "read_only": 1
+  }
+ ],
+ "icon": "eye-off",
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Accounts",
+ "name": "Investment Company Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
